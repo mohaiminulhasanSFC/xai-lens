@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xai-lens"
+version = "0.1.0"
+description = "Model-agnostic explanations: permutation importance and Shapley-based reason codes for decision models."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Md Mohaiminul Hasan" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22"]
+keywords = ["explainable-ai", "xai", "shapley", "interpretability"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.scripts]
+xai-importance = "xailens.importance:main"
+xai-reasons = "xailens.reasons:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
